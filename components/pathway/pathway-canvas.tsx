@@ -117,7 +117,7 @@ export function PathwayCanvas({
         maxZoom={2}
         colorMode="light"
         proOptions={{ hideAttribution: false }}
-        className="bg-[#f3f1ec]"
+        className="bg-[#f7f7f8]"
         onDragOver={onDragOver}
         onDrop={(event) => {
           event.preventDefault();
@@ -130,7 +130,7 @@ export function PathwayCanvas({
           onDropCourse(course, { x: point.x - 130, y: point.y - 16 });
         }}
       >
-        <Background gap={18} size={1.2} color="#d6d3d1" />
+        <Background gap={22} size={1} color="#d9dce1" />
         <Controls showInteractive={false} />
       </ReactFlow>
     </GraphActionsProvider>

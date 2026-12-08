@@ -30,7 +30,7 @@ export function PathwayChips({
       {[...genEd, ...requirements].map((label) => (
         <span
           key={label}
-          className="inline-flex h-6 items-center rounded-md px-2 text-[11px] font-semibold tracking-wide whitespace-nowrap"
+          className="inline-flex h-6 items-center rounded-md px-2 text-xs font-semibold tracking-wide whitespace-nowrap"
           style={chipColor(label)}
         >
           {label}

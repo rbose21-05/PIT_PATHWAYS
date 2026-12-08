@@ -16,6 +16,7 @@ import {
 import { toPng } from "html-to-image";
 import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 import { useState } from "react";
+import { BookOpen, ChevronDown, Download, FolderOpen, Menu, Plus, RotateCcw, Trash2 } from "lucide-react";
 
 import { PathwayChips } from "@/components/pathway/chips";
 import { CourseDialog, type CourseDraft } from "@/components/pathway/course-dialog";
@@ -105,6 +106,8 @@ function PathwayShell() {
   const [editingEdgeId, setEditingEdgeId] = useState<string | null>(null);
   const [canDelete, setCanDelete] = useState(false);
   const [exporting, setExporting] = useState(false);
+  const [majorId, setMajorId] = useState("");
+  const [toolsOpen, setToolsOpen] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const flow = useReactFlow();
 
@@ -426,7 +429,7 @@ function PathwayShell() {
     setExporting(true);
     try {
       const dataUrl = await toPng(element, {
-        backgroundColor: "#f3f1ec",
+        backgroundColor: "#f7f7f8",
         width,
         height,
         skipFonts: true,
@@ -488,83 +491,37 @@ function PathwayShell() {
   }, [deleteSelected, dialogOpen]);
 
   return (
-    <div className="flex h-dvh flex-col bg-white text-stone-900">
-      <header className="flex shrink-0 flex-col gap-1 border-b border-stone-200 px-2 py-1.5">
-        <div className="flex flex-wrap items-center gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            className="md:hidden"
-            onClick={() => setSidebarOpen(true)}
-          >
-            Courses
-          </Button>
-          <h1 className="shrink-0 text-[13px] font-semibold tracking-tight">PIT Pathways</h1>
-          <label className="flex items-center gap-1 text-[11px] font-medium text-stone-500">
-            Plan
-            <select
-              aria-label="Plan"
-              className="h-7 rounded-md border border-stone-200 bg-white px-1.5 text-xs font-medium text-stone-800"
-              value={pathway.activeVersionId}
-              onChange={(event) => switchVersion(event.target.value)}
-            >
-              {pathway.versions.map((version) => (
-                <option key={version.id} value={version.id}>
-                  {version.name}
-                  {version.id === pathway.chosenVersionId ? " · chosen" : ""}
-                </option>
-              ))}
+    <div className="pathways-app flex h-dvh flex-col">
+      <a href="#pathway-workspace" className="skip-link">Skip to pathway workspace</a>
+      <header className="site-header shrink-0">
+        <div className="site-header-inner">
+          <div className="header-title"><span className="header-eyebrow">PUBLIC INTEREST TECHNOLOGY</span><h1>PIT Pathways</h1></div>
+          <button type="button" className="mobile-courses-button md:hidden" onClick={() => setSidebarOpen(true)}><Menu size={18} /> Browse courses</button>
+        </div>
+      </header>
+
+      <div className="plan-toolbar shrink-0">
+        <div className="plan-toolbar-main">
+          <label className="plan-picker">Viewing plan
+            <select aria-label="Viewing plan" value={pathway.activeVersionId} onChange={(event) => switchVersion(event.target.value)}>
+              {pathway.versions.map((version) => <option key={version.id} value={version.id}>{version.name}{version.id === pathway.chosenVersionId ? " · selected" : ""}</option>)}
             </select>
           </label>
-          <Button type="button" variant="outline" size="sm" onClick={newVersion}>
-            New version
-          </Button>
-          <Button type="button" variant="outline" size="sm" disabled={planIsChosen} onClick={chooseThisPlan}>
-            {planIsChosen ? "Chosen" : "Choose this plan"}
-          </Button>
-          <div
-            className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-1.5 rounded-lg border-2 border-stone-900 bg-white px-2.5 py-1.5 shadow-sm"
-            aria-label={
-              activeVersion
-                ? `Requirements ${activeVersion.name} satisfies`
-                : "Requirements this plan satisfies"
-            }
-          >
-            <span className="rounded-md bg-stone-900 px-2 py-0.5 text-xs font-bold tracking-wide text-white">
-              Satisfies
-            </span>
-            {satisfied.genEd.length === 0 && satisfied.requirements.length === 0 ? (
-              <span className="text-xs font-medium text-stone-600">None yet</span>
-            ) : (
-              <PathwayChips genEd={satisfied.genEd} requirements={satisfied.requirements} />
-            )}
+          <Button type="button" variant="outline" className="toolbar-action" onClick={newVersion}><Plus size={16} /> New version</Button>
+          <Button type="button" className="toolbar-action choose-action" disabled={planIsChosen} onClick={chooseThisPlan}>{planIsChosen ? "Selected plan" : "Select this plan"}</Button>
+          <span className="toolbar-divider" aria-hidden="true" />
+          <Button type="button" variant="outline" className="toolbar-action" disabled={!canDelete} onMouseDown={(event) => event.preventDefault()} onClick={deleteSelected}><Trash2 size={16} /> Remove selected</Button>
+          <div className="tools-menu">
+            <button type="button" className="tools-trigger" aria-expanded={toolsOpen} aria-controls="plan-tools" onClick={() => setToolsOpen((open) => !open)}>Plan tools <ChevronDown size={16} /></button>
+            {toolsOpen && <div id="plan-tools" className="tools-popover">
+              <button type="button" onClick={() => { setToolsOpen(false); fileRef.current?.click(); }}><FolderOpen size={17} /> Import plan <span>JSON</span></button>
+              <button type="button" onClick={() => { setToolsOpen(false); exportJson(); }}><Download size={17} /> Export plan <span>JSON</span></button>
+              <button type="button" disabled={exporting} onClick={() => { setToolsOpen(false); void exportPng(); }}><Download size={17} /> Save image <span>PNG</span></button>
+              <button type="button" onClick={() => { setToolsOpen(false); setResetOpen(true); }}><RotateCcw size={17} /> Reset planner</button>
+            </div>}
           </div>
         </div>
-        <div className="toolbar-scroll flex min-w-0 items-center justify-end gap-1 overflow-x-auto">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            disabled={!canDelete}
-            onMouseDown={(event) => event.preventDefault()}
-            onClick={deleteSelected}
-          >
-            Delete
-          </Button>
-          <Button type="button" variant="outline" size="sm" onClick={() => fileRef.current?.click()}>
-            Import JSON
-          </Button>
-          <Button type="button" variant="outline" size="sm" onClick={exportJson}>
-            Export JSON
-          </Button>
-          <Button type="button" variant="outline" size="sm" disabled={exporting} onClick={() => void exportPng()}>
-            Export PNG
-          </Button>
-          <Button type="button" variant="outline" size="sm" onClick={() => setResetOpen(true)}>
-            Reset
-          </Button>
-        </div>
+      </div>
         <input
           ref={fileRef}
           type="file"
@@ -576,18 +533,20 @@ function PathwayShell() {
             if (file) void importFile(file);
           }}
         />
-      </header>
-
-      <div className="flex min-h-0 flex-1">
-        <aside className="hidden w-[320px] shrink-0 border-r border-stone-200 md:flex md:min-h-0 md:flex-col">
+      <div id="pathway-workspace" className="workspace-body flex min-h-0 flex-1">
+        <aside className="course-panel hidden w-[350px] shrink-0 md:flex md:min-h-0 md:flex-col" aria-label="Course catalog">
           <CourseSidebar
             courses={courses}
+            majorId={majorId}
+            onMajorChange={setMajorId}
             onAdd={(course) => requestPlace(course)}
             onEdit={(course) => setDialog({ mode: "edit", course })}
             onCreate={() => setDialog({ mode: "add" })}
           />
         </aside>
-        <main className="h-full min-w-0 flex-1">
+        <main className="canvas-panel h-full min-w-0 flex-1" aria-label="Pathway chart">
+          <div className="canvas-heading"><div><span className="canvas-icon"><BookOpen size={19} /></span><div><h2>Your pathway</h2><p>Drag courses here or use Add in the course list. Double-click a card to edit its label.</p></div></div><span className="course-count">{nodes.filter((node) => node.type === "course").length} of 4 areas filled</span></div>
+          <div className="canvas-stage">
           <PathwayCanvas
             nodes={nodes}
             edges={edges}
@@ -607,6 +566,11 @@ function PathwayShell() {
             removeCourseNode={removeCourseNode}
             onDropCourse={(course) => requestPlace(course)}
           />
+          </div>
+          <div className="requirements-bar" aria-label={activeVersion ? `Requirements ${activeVersion.name} satisfies` : "Requirements this plan satisfies"}>
+            <div><strong>Requirements met</strong><span>Based on courses in this plan</span></div>
+            {satisfied.genEd.length === 0 && satisfied.requirements.length === 0 ? <p>Add courses to see fulfilled requirements.</p> : <PathwayChips genEd={satisfied.genEd} requirements={satisfied.requirements} />}
+          </div>
         </main>
       </div>
 
@@ -618,6 +582,8 @@ function PathwayShell() {
           </SheetHeader>
           <CourseSidebar
             courses={courses}
+            majorId={majorId}
+            onMajorChange={setMajorId}
             onAdd={(course) => requestPlace(course)}
             onEdit={(course) => {
               setSidebarOpen(false);

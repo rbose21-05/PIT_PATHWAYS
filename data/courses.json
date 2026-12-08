@@ -270,73 +270,6 @@
     "verified": true
   },
   {
-    "id": "phil-175",
-    "number": "PHIL 175",
-    "title": "Introduction to the Philosophy of Technology",
-    "credits": 4,
-    "description": "This course provides an introduction to philosophical and ethical issues surrounding technology, with a focus on new and emerging technologies and their relation to and impacts on self, society, and the environment. General topics may include: What is technology and how does it evolve? What is the relationship between science and technology? How does technology affect and structure individual and social life? Specific technologies and questions discussed may include: Should we use geo-engineering to address climate change? Is it morally permissible to alter the human genome? How does the internet and social media impact our identities? Is it ever wrong to have sex with a robot or in a video game? Do the risks of advanced AI justify investing in such technology? Who is responsible for a crash involving a driverless car? The course will focus on developing students' skills in critical reasoning and analysis while investigating philosophical questions concerning technology. (Gen. Ed. SB)",
-    "prerequisites": "None stated.",
-    "enrollment": "None stated.",
-    "buckets": [
-      "Public Interest"
-    ],
-    "genEd": [
-      "SB"
-    ],
-    "requirements": [],
-    "verified": true
-  },
-  {
-    "id": "polisci-276",
-    "number": "POLISCI 276",
-    "title": "AI-Pocalypse or Techno-Utopia",
-    "credits": 4,
-    "description": "This course aims to introduce student to normative, ethical, and philosophical debates around the place of science and technology in human societies. Political theory brings a specific set of questions, problems, approaches, and conceptual tools for thinking about power, authority, human nature, the human good, and justice, all of which bear on the centrality of science and technology in social life. Political theory also approaches these questions through a wide variety of forms and genres of thought: historical analysis, normative philosophy, critical approaches to power, and even literature. The range of topics that could be explored in a class about the political theory of science and technology are vast and more than could be covered in any one semester. But course topics will include the following: the history of anxiety around the place of technology in human life; technological determinist theories of history such as Marxism; techno-utopian and techno-dystopian ideologies; theories of the proper political and legislative authority of scientists and other experts; visions of freedom from labor and drudgery through technology; science as the supreme authority in modern secularism; philosophical discussions of the boundary between human nature and technology; considerations of the ethical limits of technological process (weapons, AI, environmental harm); techno-authoritarian political ideologies; surveillance and politics; the place of big data in governing populations; the ethics of modifying human nature and transhumanist visions; the effect of digital technologies on democracy and the public sphere; and Artificial Intelligence and its discontents. (Gen. Ed. SB)",
-    "prerequisites": "None stated.",
-    "enrollment": "None stated.",
-    "buckets": [
-      "Public Interest"
-    ],
-    "genEd": [
-      "SB"
-    ],
-    "requirements": [],
-    "verified": true
-  },
-  {
-    "id": "uww-310",
-    "number": "UWW 310",
-    "title": "Experiential Reflections of the Technological World",
-    "credits": 4,
-    "description": "Students will examine the principles and frameworks of technology as a way to better understand their professional and other life experience. This course meets the Integrative Experience (IE) general education requirement for the University of Massachusetts. Prerequisite: UWW 305 taken prior or concurrently. 4 credits.",
-    "prerequisites": "UWW 305, taken before this course or at the same time.",
-    "enrollment": "Part of the University Without Walls Interdisciplinary Studies core. Offered in the fall.",
-    "buckets": [
-      "Public Interest"
-    ],
-    "genEd": [],
-    "requirements": [
-      "IE"
-    ],
-    "verified": true
-  },
-  {
-    "id": "uww-391a",
-    "number": "UWW 391A",
-    "title": "Being Human in an AI World",
-    "credits": 3,
-    "description": "A narrative catalog description was not published in the Five College schedule, the 2025–26 undergraduate guide, or the UWW handbook. The sample online course list titles it “Seminar- Being Human in an AI World,” 3 credits, last offered Summer 2026.",
-    "prerequisites": "None. The UWW sample online course list marks the prerequisite column “No.”",
-    "enrollment": "Not stated beyond the seminar number.",
-    "buckets": [
-      "Public Interest"
-    ],
-    "genEd": [],
-    "requirements": [],
-    "verified": false,
-    "unverifiedReason": "A narrative catalog description was not published in the Five College schedule, the 2025–26 undergraduate guide, or the UWW handbook. No SB, DU, DG, or IE designation was published."
-  },
-  {
     "id": "cics-590p",
     "number": "CICS 590P / SPP 590P",
     "title": "Technology Policy and Innovation to Serve the Common Good",
@@ -691,47 +624,107 @@
     "verified": true
   },
   {
-    "id": "res-econ-390c",
-    "number": "RES-ECON 390C",
-    "title": "Thinking in the Age of Generative AI",
-    "credits": 3,
-    "description": "This is an experiential course that will explore the opportunities and challenges presented by generative AI and its impact on society. The primary focus of this course is on investigating how gen AI, as a public interest technology, can enhance human cognitive interactions with the world; it is also focused on increasing awareness of the potential ways it could de- or downgrade it. Students will have the opportunity to develop hands-on experience through prompt-engineering exercises that build gen AI literacy. In tandem with these exercises we will examine traditional ways of knowing and meaning-making, intellectual sovereignty, and historical contexts of technology-induced cognitive transformation. Students will have opportunities to reflect on their experiences and engagements with technology to identify unique challenges and effective techniques to leverage gen AI for a healthy and productive society.",
-    "prerequisites": "RES-ECON 303.",
-    "enrollment": "None beyond the prerequisite. Full sections use the department waitlist, and students still need the instructor’s permission after the semester starts.",
+    "id": "anthro-290stc",
+    "number": "ANTHRO 290STC",
+    "title": "Anthropology of AI",
+    "credits": null,
+    "description": "We are living in an era of rapid technological and social change, the Fourth Industrial Revolution, when the role and meaning of artificial intelligence (AI) technologies is hotly contested. The course charts a course between techno-optimism and existential panic in order to understand the real-world impacts of these technologies and how those uses sit in historical and structural contexts. Each week draws on peer-reviewed scholarship, policy documents, think-tank reports, podcasts, videos, and news articles, anchored with anthropological frameworks. The investigation includes ethnographies of ghost work, predatory data practices, and community resistance movements.",
+    "prerequisites": "Not published.",
+    "enrollment": "This is a U+ class with additional tuition fees.",
     "buckets": [
-      "Digital Technology"
+      "Public Interest"
     ],
     "genEd": [],
     "requirements": [],
     "verified": true
   },
   {
-    "id": "pubpol-204",
-    "number": "PUBPOL 204 / SPP 204",
-    "title": "Statistical Models for Public Policy",
-    "credits": 4,
-    "description": "This is designed to create intelligent consumers of policy research. The course is not designed to make students into policy researchers, but to enable them to understand the research done by others with a sufficiently skeptical eye to allow them to determine whether the findings of the research are valid given the assumptions made and methods used. This will involve, in part, learning by doing. In addition to learning about the building blocks of using statistics for understanding policies, you will be asked to work with real world data to make policy recommendations. It will also involve thinking about the various problems in data collection, measurement, and analytic approaches that could lead to faulty conclusions. (Gen. Ed. R2)",
-    "prerequisites": "Math placement level 11 or higher, or completion of the R1 basic math requirement.",
-    "enrollment": "In Fall 2026, 20 seats are reserved for Public Policy majors and 22 seats are open to general enrollment.",
+    "id": "architecture-404",
+    "number": "ARCHITECTURE 404",
+    "title": "Design VI Studio",
+    "credits": null,
+    "description": "In this studio, students explore critical, participatory, and process-focused strategies for community-based design practices, and how the people they design with shape the process, the outcome, and professional practice. The studio links the professional and theoretical underpinnings of community-focused, participatory architectural practice. Students explore the history and context of socially engaged design and take part in hands-on design projects with a local community organization.",
+    "prerequisites": "Not published.",
+    "enrollment": "Not published.",
     "buckets": [
-      "Digital Technology"
+      "Capstone"
     ],
-    "genEd": [
-      "R2"
-    ],
+    "genEd": [],
     "requirements": [],
     "verified": true
   },
   {
-    "id": "sociol-352",
-    "number": "SOCIOL 352",
-    "title": "Media, Technology, and Society",
-    "credits": 4,
-    "description": "Media and technology is all around us: E-mail, TV, Microsoft, Google, blogs, magazines, and phones shape the world we live in and ourselves. This course asks how media technology shapes the most fundamental aspects of our lives, from our education to our interpersonal relationships, our cultural tastes to our politics. We will first develop a critical perspective on the history and usage of media technology, but will then learn how to use the media and technology we talk about with special workshops on Podcasting, Powerpoint, and Wikis in order to put those lessons into sociological practice.",
-    "prerequisites": "A 100- or 200-level Sociology course.",
-    "enrollment": "None beyond the prerequisite.",
+    "id": "ce-engin-487",
+    "number": "CE-ENGIN 487",
+    "title": "Sustainability Engineering for Infrastructure Systems",
+    "credits": null,
+    "description": "Sustainable development meets the needs of the present without compromising the ability of future generations to meet their own needs. To design engineered systems that uphold that principle, the entire life cycle has to be considered. Students learn to critically assess sustainability in civil infrastructure and technology systems, including methods to quantitatively evaluate sustainability and consider the lifespan of engineered systems. The course covers identifying relevant sustainability questions, data and assumptions, models and frameworks, impact categories, and the strengths and limits of different approaches, from environmental, social, and economic perspectives.",
+    "prerequisites": "Not published.",
+    "enrollment": "Not published.",
     "buckets": [
-      "Digital Technology"
+      "Capstone"
+    ],
+    "genEd": [],
+    "requirements": [],
+    "verified": true
+  },
+  {
+    "id": "compsci-420",
+    "number": "COMPSCI 420",
+    "title": "Software Entrepreneurship",
+    "credits": null,
+    "description": "This course is for students developing software that moves from early-stage proof-of-concept ideas toward marketable products with societal benefit. It draws on the Entrepreneurs in Residence of the Ventures @ CICS initiative. The course is grounded in Challenge Based Learning, an active, student-directed framework developed by Apple Inc. and educators. This course counts as an elective for the Computer Science and Informatics majors.",
+    "prerequisites": "Not published.",
+    "enrollment": "Not published.",
+    "buckets": [
+      "Capstone"
+    ],
+    "genEd": [],
+    "requirements": [
+      "CS elective"
+    ],
+    "verified": true
+  },
+  {
+    "id": "edu-393b",
+    "number": "EDU 393B",
+    "title": "Leadership in Diverse Communities",
+    "credits": null,
+    "description": "The course gives students background for working with diverse communities. Students learn research and practice in this area as they learn how to be a change agent for a community, and they read about leadership and administrative styles for leading in a diverse community.",
+    "prerequisites": "Not published.",
+    "enrollment": "Not published.",
+    "buckets": [
+      "Capstone"
+    ],
+    "genEd": [],
+    "requirements": [],
+    "verified": true
+  },
+  {
+    "id": "mgmt-462",
+    "number": "MGMT 462",
+    "title": "Social Entrepreneurship",
+    "credits": null,
+    "description": "Social entrepreneurship uses the skills and strategies of business to innovatively and sustainably solve social, environmental, and economic problems. Students identify and create business opportunities that have positive social impacts.",
+    "prerequisites": "Not published.",
+    "enrollment": "Not published.",
+    "buckets": [
+      "Capstone"
+    ],
+    "genEd": [],
+    "requirements": [],
+    "verified": true
+  },
+  {
+    "id": "res-econ-419",
+    "number": "RES-ECON 419",
+    "title": "Thinking in the Age of Generative AI",
+    "credits": null,
+    "description": "This is an experiential course on the opportunities and challenges of generative AI and its impact on society. The focus is how generative AI, as a public interest technology, can enhance human cognitive interactions with the world, and how it could also diminish them. Students build generative AI literacy through prompt-engineering exercises, and examine traditional ways of knowing, intellectual sovereignty, and historical contexts of technology-induced cognitive change.",
+    "prerequisites": "Not published.",
+    "enrollment": "Not published.",
+    "buckets": [
+      "Capstone"
     ],
     "genEd": [],
     "requirements": [],

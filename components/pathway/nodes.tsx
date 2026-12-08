@@ -105,9 +105,9 @@ function EditableLabel({
 export function RootNode({ id, data }: NodeProps<RootNode>) {
   const { updateNodeLabel } = useGraphActions();
   return (
-    <div className="pit-card relative w-[260px] rounded-xl bg-stone-900 px-3.5 py-3 text-stone-50 shadow-sm">
+    <div className="pit-card relative w-[260px] rounded-xl bg-[#791c34] px-3.5 py-3 text-white shadow-sm">
       <NodeHandles dark />
-      <div className="font-mono text-[11px] tracking-wide text-stone-300">{data.number}</div>
+      <div className="font-mono text-xs tracking-wide text-white/85">{data.number}</div>
       <EditableLabel
         value={data.label}
         className="mt-1 text-sm leading-snug font-semibold text-stone-50"
@@ -125,7 +125,7 @@ export function BucketNode({ id, data }: NodeProps<BucketNode>) {
   const meta = bucketMeta[data.bucket];
   return (
     <div
-      className="pit-card relative w-[210px] rounded-xl border-2 px-3 py-3 shadow-sm"
+      className="pit-card relative w-[210px] rounded-xl border-l-[6px] border-y border-r px-3 py-3 shadow-sm"
       style={{ background: meta.wash, borderColor: meta.accent }}
     >
       <NodeHandles />

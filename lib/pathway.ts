@@ -35,7 +35,7 @@ export type PathwayState = {
 };
 
 export const COURSE_DRAG_TYPE = "application/pit-course";
-export const STORAGE_KEY = "pit-pathways-v1";
+export const STORAGE_KEY = "pit-pathways-v2";
 
 export const bucketMeta: Record<
   Bucket,
@@ -44,6 +44,7 @@ export const bucketMeta: Record<
   "Public Interest": { accent: "#0f766e", wash: "#f0fdfa", ink: "#115e59" },
   "Social Governance": { accent: "#c2410c", wash: "#fff7ed", ink: "#9a3412" },
   "Digital Technology": { accent: "#4338ca", wash: "#eef2ff", ink: "#3730a3" },
+  Capstone: { accent: "#7c3aed", wash: "#f5f3ff", ink: "#5b21b6" },
 };
 
 const edgeMarker = {
@@ -100,7 +101,8 @@ const COURSE_STACK_OFFSET = 132;
 export function bucketNodeId(bucket: Bucket) {
   if (bucket === "Public Interest") return "bucket-public-interest";
   if (bucket === "Social Governance") return "bucket-social-governance";
-  return "bucket-digital-technology";
+  if (bucket === "Digital Technology") return "bucket-digital-technology";
+  return "bucket-capstone";
 }
 
 export function chooseBucket(
@@ -140,12 +142,21 @@ function bucketNode(bucket: Bucket, x: number): BucketNode {
   };
 }
 
+const BUCKET_X: Record<Bucket, number> = {
+  "Public Interest": 0,
+  "Social Governance": 266,
+  "Digital Technology": 532,
+  Capstone: 798,
+};
+
 export function createInitialNodes(): PathwayNode[] {
+  const lastX = BUCKET_X.Capstone;
+  const rootX = (lastX + BUCKET_NODE_WIDTH) / 2 - 130;
   return [
     {
       id: "root",
       type: "root",
-      position: { x: 241, y: 0 },
+      position: { x: rootX, y: 0 },
       data: {
         number: "CICS 127",
         label: "Introduction to Public Interest Technology",
@@ -153,9 +164,10 @@ export function createInitialNodes(): PathwayNode[] {
       },
       deletable: false,
     },
-    bucketNode("Public Interest", 0),
-    bucketNode("Social Governance", 266),
-    bucketNode("Digital Technology", 532),
+    bucketNode("Public Interest", BUCKET_X["Public Interest"]),
+    bucketNode("Social Governance", BUCKET_X["Social Governance"]),
+    bucketNode("Digital Technology", BUCKET_X["Digital Technology"]),
+    bucketNode("Capstone", BUCKET_X.Capstone),
   ];
 }
 
@@ -164,6 +176,7 @@ export function createInitialEdges(): PathwayEdge[] {
     ["e-root-public", "bucket-public-interest"],
     ["e-root-social", "bucket-social-governance"],
     ["e-root-digital", "bucket-digital-technology"],
+    ["e-root-capstone", "bucket-capstone"],
   ] as const;
 
   return targets.map(([id, target]) => ({

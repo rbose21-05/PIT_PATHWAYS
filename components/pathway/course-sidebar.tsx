@@ -1,13 +1,14 @@
 "use client";
 
-import { Pencil, Plus } from "lucide-react";
-import { useMemo, useState } from "react";
+import { ListFilter, Pencil, Plus } from "lucide-react";
+import { useId, useMemo, useState } from "react";
 
 import { PathwayChips } from "@/components/pathway/chips";
 import { PrereqTip } from "@/components/pathway/prereq-tip";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { MAJORS, courseMatchesMajor } from "@/lib/majors";
 import { BUCKETS, GEN_ED_CODES, type Bucket, type Course } from "@/lib/types";
 import { COURSE_DRAG_TYPE, bucketMeta } from "@/lib/pathway";
 import { cn } from "@/lib/utils";
@@ -42,21 +43,31 @@ function requirementOptions(courses: Course[]) {
 
 export function CourseSidebar({
   courses,
+  majorId,
+  onMajorChange,
   onAdd,
   onEdit,
   onCreate,
 }: {
   courses: Course[];
+  majorId: string;
+  onMajorChange: (majorId: string) => void;
   onAdd: (course: Course, bucket: Bucket) => void;
   onEdit: (course: Course) => void;
   onCreate: () => void;
 }) {
+  const majorFieldId = useId();
   const [query, setQuery] = useState("");
   const [buckets, setBuckets] = useState<Bucket[]>([]);
   const [requirements, setRequirements] = useState<string[]>([]);
   const normalized = query.trim().toLowerCase();
-  const fulfills = useMemo(() => requirementOptions(courses), [courses]);
-  const filtersOn = buckets.length > 0 || requirements.length > 0;
+  const listed = useMemo(
+    () => courses.filter((course) => courseMatchesMajor(course.id, majorId)),
+    [courses, majorId],
+  );
+  const fulfills = useMemo(() => requirementOptions(listed), [listed]);
+  const selectedRequirements = useMemo(() => requirements.filter((item) => fulfills.includes(item)), [requirements, fulfills]);
+  const filtersOn = buckets.length > 0 || selectedRequirements.length > 0 || majorId !== "";
 
   function toggleBucket(bucket: Bucket) {
     setBuckets((current) =>
@@ -75,7 +86,7 @@ export function CourseSidebar({
   const groups = useMemo(() => {
     const matches = (course: Course) => {
       if (buckets.length > 0 && !buckets.every((bucket) => course.buckets.includes(bucket))) return false;
-      if (requirements.length > 0 && !requirements.every((requirement) => courseFulfills(course, requirement))) {
+      if (selectedRequirements.length > 0 && !selectedRequirements.every((requirement) => courseFulfills(course, requirement))) {
         return false;
       }
       if (!normalized) return true;
@@ -86,7 +97,7 @@ export function CourseSidebar({
     };
 
     if (buckets.length > 1) {
-      const matched = courses.filter(matches);
+      const matched = listed.filter(matches);
       return matched.length > 0 ? [{ key: buckets.join("|"), buckets, courses: matched }] : [];
     }
 
@@ -95,40 +106,63 @@ export function CourseSidebar({
       .map((bucket) => ({
         key: bucket,
         buckets: [bucket],
-        courses: courses.filter((course) => course.buckets.includes(bucket) && matches(course)),
+        courses: listed.filter((course) => course.buckets.includes(bucket) && matches(course)),
       }))
       .filter((group) => group.courses.length > 0);
-  }, [buckets, courses, normalized, requirements]);
+  }, [buckets, listed, normalized, selectedRequirements]);
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-white">
-      <div className="flex items-center gap-2 border-b border-stone-200 p-2 pr-10 md:pr-2">
+    <div className="catalog flex h-full min-h-0 flex-col bg-white">
+      <div className="catalog-heading"><span>COURSE CATALOG</span><h2>Find your next course</h2><p>Search by name, number, or requirement.</p></div>
+      <div className="catalog-search flex items-center gap-2 border-b border-stone-200 p-2 pr-10 md:pr-2">
         <Input
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search courses"
+          placeholder="Search courses..."
           aria-label="Search courses"
         />
-        <Button type="button" size="sm" onClick={onCreate}>
-          Add
+        <Button type="button" size="sm" onClick={onCreate} aria-label="Create a custom course">
+          <Plus size={16} /> New
         </Button>
       </div>
-      <div className="flex flex-col gap-2 border-b border-stone-200 px-2 py-2">
-        <div className="flex items-center justify-between gap-2">
-          <p className="text-[11px] font-medium tracking-wide text-stone-500">Bucket</p>
-          {filtersOn ? (
-            <button
-              type="button"
-              className="text-[11px] font-medium text-stone-500 underline-offset-2 hover:underline"
-              onClick={() => {
-                setBuckets([]);
-                setRequirements([]);
-              }}
-            >
-              Clear
-            </button>
-          ) : null}
+      <details className="catalog-filter-details">
+        <summary><ListFilter size={16} /> Filter courses {filtersOn ? <span className="active-filter-note">Active</span> : null}</summary>
+      <div className="catalog-filters flex flex-col gap-2 border-b border-stone-200 px-2 py-2">
+        <div className="flex flex-col gap-1">
+          <div className="flex items-center justify-between gap-2">
+            <label htmlFor={majorFieldId} className="filter-label">
+              Show courses for
+            </label>
+            {filtersOn ? (
+              <button
+                type="button"
+                className="filter-clear"
+                onClick={() => {
+                  setBuckets([]);
+                  setRequirements([]);
+                  onMajorChange("");
+                }}
+              >
+                Clear filters
+              </button>
+            ) : null}
+          </div>
+          <select
+            id={majorFieldId}
+            aria-label="Major"
+            className="major-select"
+            value={majorId}
+            onChange={(event) => onMajorChange(event.target.value)}
+          >
+            <option value="">All courses</option>
+            {MAJORS.map((major) => (
+              <option key={major.id} value={major.id}>
+                {major.label}
+              </option>
+            ))}
+          </select>
         </div>
+        <p className="filter-label">Pathway area</p>
         <div className="flex flex-wrap gap-1">
           {BUCKETS.map((bucket) => {
             const selected = buckets.includes(bucket);
@@ -138,7 +172,7 @@ export function CourseSidebar({
                 key={bucket}
                 type="button"
                 aria-pressed={selected}
-                className="rounded-md border px-1.5 py-0.5 text-[11px] font-medium"
+                className="filter-pill"
                 style={
                   selected
                     ? { background: meta.accent, borderColor: meta.accent, color: "white" }
@@ -151,17 +185,17 @@ export function CourseSidebar({
             );
           })}
         </div>
-        <p className="text-[11px] font-medium tracking-wide text-stone-500">Fulfills</p>
+        <p className="filter-label">Fulfills requirement</p>
         <div className="flex flex-wrap gap-1">
           {fulfills.map((requirement) => {
-            const selected = requirements.includes(requirement);
+            const selected = selectedRequirements.includes(requirement);
             return (
               <button
                 key={requirement}
                 type="button"
                 aria-pressed={selected}
                 className={cn(
-                  "rounded-md border px-1.5 py-0.5 text-[11px] font-medium",
+                  "filter-pill",
                   selected
                     ? "border-stone-900 bg-stone-900 text-white"
                     : "border-stone-200 bg-white text-stone-600",
@@ -174,6 +208,7 @@ export function CourseSidebar({
           })}
         </div>
       </div>
+      </details>
       <ScrollArea className="min-h-0 flex-1">
         <div className="flex flex-col gap-3 p-2 pb-4">
           {groups.length === 0 ? (
@@ -194,16 +229,16 @@ export function CourseSidebar({
                         />
                       ))}
                     </span>
-                    <h2 className="text-xs font-semibold tracking-wide text-stone-700">
+                    <h3 className="text-sm font-semibold tracking-wide text-stone-700">
                       {group.buckets.join(" + ")}
-                    </h2>
+                    </h3>
                     <span className="text-xs text-stone-400">{group.courses.length}</span>
                   </div>
                   <ul className="flex flex-col gap-1">
                     {group.courses.map((course) => (
                       <li key={`${group.key}-${course.id}`}>
                         <PrereqTip prerequisites={course.prerequisites}>
-                        <div className="flex items-start gap-1 rounded-lg px-1 py-1.5 hover:bg-stone-50">
+                        <div className="course-list-item flex items-start gap-1 rounded-lg px-1 py-1.5 hover:bg-stone-50">
                           <div
                             className="min-w-0 flex-1 cursor-grab active:cursor-grabbing"
                             draggable
@@ -213,10 +248,10 @@ export function CourseSidebar({
                               event.dataTransfer.effectAllowed = "copy";
                             }}
                           >
-                            <div className="font-mono text-[11px] leading-snug font-medium break-words text-stone-500">
+                            <div className="font-mono text-xs leading-snug font-medium break-words text-stone-600">
                               {course.number}
                             </div>
-                            <div className="text-[13px] leading-snug font-medium text-stone-900">
+                            <div className="text-sm leading-snug font-semibold text-stone-900">
                               {course.title}
                             </div>
                             <div className="mt-1">

@@ -2,6 +2,7 @@ export const BUCKETS = [
   "Public Interest",
   "Social Governance",
   "Digital Technology",
+  "Capstone",
 ] as const;
 
 export type Bucket = (typeof BUCKETS)[number];
